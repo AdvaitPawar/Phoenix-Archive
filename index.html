@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#060907">
+  <meta name="description" content="The Phoenix Archive — an interactive literary experience inspired by Fahrenheit 451.">
+  <title>The Phoenix Archive // Terminal 07</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="crt-overlay" aria-hidden="true"></div>
+
+  <main class="terminal-shell" id="terminal">
+    <header class="system-header">
+      <div class="brand-lockup">
+        <div class="brand-mark" aria-hidden="true">PX</div>
+        <div>
+          <p class="eyebrow">Recovered information system</p>
+          <p class="brand-name">THE PHOENIX ARCHIVE</p>
+        </div>
+      </div>
+
+      <div class="header-status" aria-label="Terminal status">
+        <div class="status-line">
+          <span class="status-light" aria-hidden="true"></span>
+          <span>TERMINAL ONLINE</span>
+        </div>
+        <div class="status-details">
+          <span>TERMINAL ID: <strong>07-F</strong></span>
+          <span class="status-divider" aria-hidden="true">/</span>
+          <span id="decrypt-counter" aria-live="polite">RECORDS DECRYPTED: 0/4</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="archive-display" aria-label="Archive record">
+      <div class="display-topline">
+        <span class="section-label">ARCHIVE DIRECTORY</span>
+        <span class="record-position" id="record-position">SYSTEM / 05</span>
+      </div>
+
+      <div class="record-heading-row">
+        <div class="record-heading">
+          <p class="eyebrow" id="screen-kicker">SYSTEM RECOVERY</p>
+          <h1 id="screen-title">SYSTEM BOOT // TERMINAL 07</h1>
+          <p class="screen-subtitle" id="screen-subtitle">Restoring a damaged Fireman terminal outside the city perimeter.</p>
+        </div>
+        <div class="protocol-badge is-active" id="protocol-badge" role="status">
+          <span class="badge-indicator" aria-hidden="true"></span>
+          <span id="protocol-label">FILTER ACTIVE [WARNING]</span>
+        </div>
+      </div>
+
+      <div class="record-divider" aria-hidden="true"><span></span></div>
+
+      <section class="content-panel approved-panel" id="approved-panel" aria-labelledby="approved-heading">
+        <div class="panel-heading">
+          <span class="panel-symbol amber-symbol" aria-hidden="true">!</span>
+          <div>
+            <p class="panel-kicker">PUBLIC INFORMATION VERSION</p>
+            <h2 id="approved-heading">FIREMAN APPROVED SUMMARY</h2>
+          </div>
+          <span class="panel-state amber-state">FILTERED</span>
+        </div>
+        <p class="panel-copy" id="approved-summary"></p>
+      </section>
+
+      <section class="content-panel original-panel" id="original-panel" aria-labelledby="original-heading" hidden>
+        <div class="panel-heading">
+          <span class="panel-symbol green-symbol" aria-hidden="true">✓</span>
+          <div>
+            <p class="panel-kicker">RECOVERED ARCHIVAL DATA</p>
+            <h2 id="original-heading">ORIGINAL RECORD</h2>
+          </div>
+          <span class="panel-state green-state">UNFILTERED</span>
+        </div>
+
+        <p class="panel-copy original-copy" id="original-record"></p>
+
+        <section class="evidence-panel" id="evidence-panel" aria-labelledby="evidence-heading" hidden>
+          <div class="subpanel-heading">
+            <span class="subpanel-icon" aria-hidden="true">[E]</span>
+            <h3 id="evidence-heading">NOVEL EVIDENCE // FAHRENHEIT 451</h3>
+          </div>
+          <p class="evidence-focus" id="evidence-focus"></p>
+          <p class="evidence-reference" id="evidence-reference"></p>
+          <p class="evidence-note" id="evidence-note">Evidence focus is paraphrased. Use your own edition to add the exact quotation and page number.</p>
+        </section>
+
+        <section class="theme-panel" aria-labelledby="theme-heading">
+          <div class="subpanel-heading">
+            <span class="subpanel-icon" aria-hidden="true">[T]</span>
+            <h3 id="theme-heading">THEMATIC CONNECTION</h3>
+          </div>
+          <p id="theme-connection"></p>
+        </section>
+
+        <section class="final-question-panel" id="final-question-panel" aria-labelledby="final-question-heading" hidden>
+          <p class="panel-kicker">MESSAGE TO THE NEXT GENERATION</p>
+          <h3 id="final-question-heading">A QUESTION FOR THE LIVING</h3>
+          <p id="final-question"></p>
+        </section>
+      </section>
+
+      <div class="display-footer">
+        <span id="view-state">AWAITING DECRYPTION</span>
+        <span class="cursor" aria-hidden="true"></span>
+      </div>
+    </section>
+
+    <nav class="navigation" aria-label="Archive navigation">
+      <button class="control-button secondary-button" id="prev-button" type="button" disabled>
+        <span class="button-arrow" aria-hidden="true">&lt;</span>
+        <span>PREV</span>
+      </button>
+      <button class="control-button decrypt-button" id="decrypt-button" type="button" aria-pressed="false">
+        <span class="button-icon" aria-hidden="true">⌁</span>
+        <span id="decrypt-button-label">DECRYPT ORIGINAL RECORD</span>
+      </button>
+      <button class="control-button secondary-button" id="next-button" type="button">
+        <span>NEXT</span>
+        <span class="button-arrow" aria-hidden="true">&gt;</span>
+      </button>
+    </nav>
+
+    <footer class="system-footer">
+      <span>PHOENIX ARCHIVE SYSTEMS <span class="footer-separator">//</span> POST-BOMBING RECOVERY</span>
+      <span id="footer-hint">Use NEXT to browse recovered files.</span>
+    </footer>
+
+    <p class="sr-only" id="announcer" aria-live="polite" aria-atomic="true"></p>
+  </main>
+
+  <noscript>
+    <p class="noscript-message">This archive requires JavaScript to display and decrypt its records.</p>
+  </noscript>
+</body>
+</html>
